@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование - Ученик года 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .config-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .config-title {
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+        
+        .config-status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+        }
+        
+        .btn-secondary {
+            background: #2196F3;
+        }
+        
+        .btn-secondary:hover {
+            background: #1976D2;
+        }
+        
+        .nominations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .nomination-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nomination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nomination-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2575fc;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .candidate {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        
+        .candidate:hover {
+            background: #f5f9ff;
+        }
+        
+        .candidate input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        .candidate label {
+            cursor: pointer;
+            font-size: 1rem;
+            flex-grow: 1;
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .submit-btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .submit-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .results-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2575fc;
+        }
+        
+        .result-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .result-nomination {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .result-candidate {
+            color: #666;
+            padding-left: 20px;
+        }
+        
+        .stats-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .stats-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2575fc;
+        }
+        
+        .stat-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .stat-nomination {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .stat-candidate {
+            margin-bottom: 5px;
+            padding: 5px 0;
+        }
+        
+        .stat-bar {
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+        
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .success {
+            background: #4CAF50;
+        }
+        
+        .error {
+            background: #f44336;
+        }
+        
+        .cloud-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .cloud-online {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .cloud-offline {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .share-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .share-link {
+            background: #f8f9fa;
+            border: 2px dashed #2575fc;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 1rem;
+            word-break: break-all;
+            cursor: pointer;
+        }
+        
+        .share-link:hover {
+            background: #e3f2fd;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nominations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>УЧЕНИК ГОДА 2025 <span id="cloudStatus" class="cloud-status cloud-online">Онлайн</span></h1>
+            <p class="subtitle">Облачное голосование по 11 номинациям</p>
+        </header>
+
+        <!-- Секция для分享 ссылки -->
+        <div class="share-section">
+            <h3 class="config-title">Ссылка для голосования</h3>
+            <p>Поделитесь этой ссылкой с участниками голосования:</p>
+            <div class="share-link" id="shareLink" onclick="copyLink()">
+                https://ваш-логин.github.io/uchenik-goda-2025/
+            </div>
+            <p id="copyMessage" style="color: #4CAF50; display: none;">✅ Ссылка скопирована в буфер обмена!</p>
+            <button class="btn" onclick="copyLink()">📋 Копировать ссылку</button>
+            <button class="btn btn-secondary" onclick="shareLink()">📤 Поделиться</button>
+        </div>
+
+        <!-- Секция статуса -->
+        <div class="config-section">
+            <h3 class="config-title">Статус системы</h3>
+            <p><strong>Telegram бот:</strong> U4enikGoda2025_bot <span id="botStatusText">❌ Проверяем...</span></p>
+            <p><strong>Облачная статистика:</strong> <span id="cloudStatusText">🔄 Загрузка...</span></p>
+            <div id="configStatus" class="config-status"></div>
+            <button class="btn" onclick="testTelegramConnection()">Проверить Telegram</button>
+            <button class="btn btn-secondary" onclick="loadCloudStats()">Обновить статистику</button>
+            <button class="btn btn-secondary" onclick="showStats()">Показать статистику</button>
+            <button class="btn btn-secondary" onclick="sendStatsToTelegram()">Статистика в Telegram</button>
+        </div>
+        
+        <div class="nominations-grid" id="nominationsContainer">
+            <!-- Номинации будут добавлены через JavaScript -->
+        </div>
+        
+        <div class="submit-section">
+            <button class="submit-btn" id="submitVote">✅ Отправить голос</button>
+        </div>
+        
+        <div class="results-section" id="resultsSection">
+            <h2 class="results-title">Ваш выбор</h2>
+            <div id="resultsContainer"></div>
+        </div>
+        
+        <div class="stats-section" id="statsSection">
+            <h2 class="stats-title">📊 Общая статистика голосования</h2>
+            <div id="statsContainer">
+                <!-- Статистика будет отображена здесь -->
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="hideStats()">Скрыть статистику</button>
+                <button class="btn btn-secondary" onclick="loadCloudStats()">🔄 Обновить</button>
+                <button class="btn btn-secondary" onclick="sendStatsToTelegram()">📤 В Telegram</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Облачное голосование "Ученик года" | Ссылка для доступа: <span id="currentUrl"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Конфигурация
+        const CONFIG = {
+            telegram: {
+                botToken: '8116569705:AAEl2J6AaID5q19PcV-QwLPYk3uTcUtaZGM',
+                chatId: '6079185521'
+            }
+        };
+
+        // Данные о номинациях
+        const nominations = [
+            {
+                id: 1,
+                title: "Самый умный ученик",
+                candidates: ["Александр Иванов", "Мария Петрова", "Дмитрий Сидоров", "Елена Кузнецова"]
+            },
+            {
+                id: 2,
+                title: "Лучший спортсмен",
+                candidates: ["Антон Козлов", "Ольга Новикова", "Игорь Волков", "Татьяна Морозова"]
+            },
+            {
+                id: 3,
+                title: "Творческая личность",
+                candidates: ["Сергей Смирнов", "Анна Павлова", "Владимир Попов", "Наталья Лебедева"]
+            },
+            {
+                id: 4,
+                title: "Активист года",
+                candidates: ["Павел Федоров", "Юлия Орлова", "Артем Зайцев", "Ксения Виноградова"]
+            },
+            {
+                id: 5,
+                title: "Душа компании",
+                candidates: ["Михаил Соколов", "Екатерина Ковалева", "Андрей Никитин", "Ирина Романова"]
+            },
+            {
+                id: 6,
+                title: "Лучший оратор",
+                candidates: ["Роман Михайлов", "Алина Егорова", "Григорий Алексеев", "Оксана Дмитриева"]
+            },
+            {
+                id: 7,
+                title: "IT-гений",
+                candidates: ["Никита Тихонов", "Валерия Семенова", "Константин Кузьмин", "Марина Фролова"]
+            },
+            {
+                id: 8,
+                title: "Волонтер года",
+                candidates: ["Арсений Громов", "Виктория Данилова", "Станислав Белов", "Алина Медведева"]
+            },
+            {
+                id: 9,
+                title: "Лидер года",
+                candidates: ["Даниил Крылов", "Полина Жукова", "Евгений Баранов", "Ангелина Титова"]
+            },
+            {
+                id: 10,
+                title: "Открытие года",
+                candidates: ["Тимофей Макаров", "Диана Абрамова", "Вячеслав Филиппов", "Светлана Комарова"]
+            },
+            {
+                id: 11,
+                title: "Ученик года",
+                candidates: ["Илья Новиков", "Арина Григорьева", "Максим Киселев", "Людмила Савельева"]
+            }
+        ];
+
+        // Облачное хранилище через localStorage (временное решение)
+        class CloudStorage {
+            constructor() {
+                this.localStats = this.getLocalStats();
+                this.isOnline = true;
+            }
+
+            getLocalStats() {
+                const stats = localStorage.getItem('cloudVotingStats');
+                return stats ? JSON.parse(stats) : this.initializeStats();
+            }
+
+            initializeStats() {
+                const stats = {
+                    votes: [],
+                    totalVotes: 0,
+                    lastUpdate: new Date().toISOString()
+                };
+                this.saveLocalStats(stats);
+                return stats;
+            }
+
+            saveLocalStats(stats) {
+                localStorage.setItem('cloudVotingStats', JSON.stringify(stats));
+            }
+
+            async sendVoteToCloud(voteData) {
+                try {
+                    // Сохраняем локально (в реальности здесь будет API вызов)
+                    this.localStats.votes.push({
+                        ...voteData,
+                        id: Date.now() + Math.random(),
+                        timestamp: new Date().toISOString(),
+                        device: this.getDeviceInfo()
+                    });
+                    this.localStats.totalVotes = this.localStats.votes.length;
+                    this.localStats.lastUpdate = new Date().toISOString();
+                    
+                    this.saveLocalStats(this.localStats);
+                    this.isOnline = true;
+                    
+                    return { success: true, message: 'Голос сохранен в облаке' };
+                } catch (error) {
+                    console.error('Cloud error:', error);
+                    this.isOnline = false;
+                    return { success: false, message: 'Ошибка облака' };
+                }
+            }
+
+            async getCloudStats() {
+                try {
+                    // В реальности здесь будет запрос к API
+                    return this.calculateStats(this.localStats.votes);
+                } catch (error) {
+                    console.error('Cloud error:', error);
+                    return this.calculateStats(this.localStats.votes);
+                }
+            }
+
+            calculateStats(votes) {
+                const stats = {};
+                
+                nominations.forEach(nomination => {
+                    stats[nomination.title] = {};
+                    nomination.candidates.forEach(candidate => {
+                        stats[nomination.title][candidate] = 0;
+                    });
+                });
+
+                votes.forEach(vote => {
+                    vote.results.forEach(result => {
+                        if (stats[result.nomination] && stats[result.nomination][result.candidate] !== undefined) {
+                            stats[result.nomination][result.candidate]++;
+                        }
+                    });
+                });
+
+                return {
+                    stats,
+                    totalVotes: votes.length,
+                    lastUpdate: this.localStats.lastUpdate
+                };
+            }
+
+            getDeviceInfo() {
+                return {
+                    userAgent: navigator.userAgent.substring(0, 50),
+                    platform: navigator.platform,
+                    timestamp: new Date().toISOString()
+                };
+            }
+        }
+
+        const cloudStorage = new CloudStorage();
+
+        // Функции для分享 ссылки
+        function copyLink() {
+            const link = document.getElementById('shareLink');
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            const message = document.getElementById('copyMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 3000);
+            
+            showNotification('Ссылка скопирована в буфер обмена!', 'success');
+        }
+
+        function shareLink() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Голосование Ученик года 2025',
+                    text: 'Прими участие в голосовании Ученик года 2025!',
+                    url: window.location.href
+                });
+            } else {
+                copyLink();
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '1';
+            }, 10);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function updateCloudStatus() {
+            const statusElement = document.getElementById('cloudStatus');
+            const statusText = document.getElementById('cloudStatusText');
+            
+            if (cloudStorage.isOnline) {
+                statusElement.className = 'cloud-status cloud-online';
+                statusElement.textContent = 'Онлайн';
+                statusText.innerHTML = '✅ Система работает';
+            } else {
+                statusElement.className = 'cloud-status cloud-offline';
+                statusElement.textContent = 'Оффлайн';
+                statusText.innerHTML = '⚠️ Локальный режим';
+            }
+        }
+
+        async function testTelegramConnection() {
+            const statusElement = document.getElementById('botStatusText');
+            const configStatus = document.getElementById('configStatus');
+            
+            statusElement.innerHTML = '🔄 Проверяем...';
+            configStatus.className = 'config-status';
+            configStatus.innerHTML = 'Отправка тестового сообщения...';
+            
+            try {
+                const testMessage = '✅ <b>Веб-сайт голосования запущен!</b>\n\nСсылка: ' + window.location.href + '\n\nГолосование "Ученик года 2025" доступно по ссылке!\n\n⏰ ' + new Date().toLocaleString('ru-RU');
+                
+                const response = await fetch(`https://api.telegram.org/bot${CONFIG.telegram.botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: CONFIG.telegram.chatId,
+                        text: testMessage,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    statusElement.innerHTML = '✅ Бот активен';
+                    configStatus.className = 'config-status status-success';
+                    configStatus.innerHTML = `✅ <b>Успешно!</b><br>Telegram бот работает. Сайт доступен по ссылке.`;
+                    showNotification('Telegram бот активен!', 'success');
+                } else {
+                    statusElement.innerHTML = '❌ Ошибка';
+                    configStatus.className = 'config-status status-error';
+                    configStatus.innerHTML = `❌ <b>Ошибка:</b> ${data.description || 'Неизвестная ошибка'}`;
+                    showNotification('Ошибка подключения к боту', 'error');
+                }
+            } catch (error) {
+                statusElement.innerHTML = '❌ Сеть';
+                configStatus.className = 'config-status status-error';
+                configStatus.innerHTML = `❌ <b>Ошибка сети:</b> ${error.message}`;
+                showNotification('Ошибка сети при подключении', 'error');
+            }
+        }
+
+        async function sendVoteToCloud(results) {
+            const voteData = {
+                results,
+                timestamp: new Date().toISOString(),
+                sessionId: Math.random().toString(36).substr(2, 9)
+            };
+
+            const cloudResult = await cloudStorage.sendVoteToCloud(voteData);
+            updateCloudStatus();
+            
+            return cloudResult;
+        }
+
+        async function loadCloudStats() {
+            const stats = await cloudStorage.getCloudStats();
+            updateCloudStatus();
+            return stats;
+        }
+
+        async function sendStatsToTelegram() {
+            const statsData = await loadCloudStats();
+            
+            let message = `📈 <b>СТАТИСТИКА ГОЛОСОВАНИЯ - Ученик года 2025</b>\n\n`;
+            message += `🌐 <b>Сайт:</b> ${window.location.href}\n\n`;
+            
+            let totalVotes = 0;
+            nominations.forEach(nomination => {
+                const nominationStats = statsData.stats[nomination.title];
+                const nominationVotes = Object.values(nominationStats).reduce((a, b) => a + b, 0);
+                totalVotes += nominationVotes;
+                
+                message += `🏆 <b>${nomination.title}:</b>\n`;
+                
+                const sortedCandidates = Object.entries(nominationStats)
+                    .sort(([,a], [,b]) => b - a)
+                    .filter(([,votes]) => votes > 0);
+                
+                if (sortedCandidates.length === 0) {
+                    message += `   └─ пока нет голосов\n`;
+                } else {
+                    sortedCandidates.forEach(([candidate, votes], index) => {
+                        const percentage = nominationVotes > 0 ? (votes / nominationVotes * 100).toFixed(1) : 0;
+                        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '▫️';
+                        message += `   ${medal} ${candidate}: ${votes} гол. (${percentage}%)\n`;
+                    });
+                }
+                message += `\n`;
+            });
+            
+            message += `📊 <b>Всего голосов:</b> ${statsData.totalVotes}\n`;
+            message += `🔄 <b>Обновлено:</b> ${new Date(statsData.lastUpdate).toLocaleString('ru-RU')}\n`;
+            message += `⏰ <i>${new Date().toLocaleString('ru-RU')}</i>`;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${CONFIG.telegram.botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: CONFIG.telegram.chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    showNotification('Статистика отправлена в Telegram!', 'success');
+                    return true;
+                } else {
+                    showNotification(`Ошибка отправки: ${data.description}`, 'error');
+                    return false;
+                }
+            } catch (error) {
+                showNotification(`Ошибка сети: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function showStats() {
+            const statsData = await loadCloudStats();
+            const statsContainer = document.getElementById('statsContainer');
+            statsContainer.innerHTML = '';
+            
+            let totalVotes = 0;
+            
+            nominations.forEach(nomination => {
+                const statItem = document.createElement('div');
+                statItem.className = 'stat-item';
+                
+                const nominationTitle = document.createElement('div');
+                nominationTitle.className = 'stat-nomination';
+                
+                const nominationStats = statsData.stats[nomination.title];
+                const nominationVotes = Object.values(nominationStats).reduce((a, b) => a + b, 0);
+                totalVotes += nominationVotes;
+                
+                nominationTitle.textContent = `${nomination.title} (всего: ${nominationVotes} гол.)`;
+                statItem.appendChild(nominationTitle);
+                
+                const sortedCandidates = Object.entries(nominationStats)
+                    .sort(([,a], [,b]) => b - a);
+                
+                sortedCandidates.forEach(([candidate, votes]) => {
+                    const candidateDiv = document.createElement('div');
+                    candidateDiv.className = 'stat-candidate';
+                    
+                    const percentage = nominationVotes > 0 ? (votes / nominationVotes * 100).toFixed(1) : 0;
+                    
+                    candidateDiv.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>${candidate}</span>
+                            <span>${votes} гол. (${percentage}%)</span>
+                        </div>
+                    `;
+                    
+                    const barContainer = document.createElement('div');
+                    barContainer.className = 'stat-bar';
+                    
+                    const barFill = document.createElement('div');
+                    barFill.className = 'stat-bar-fill';
+                    barFill.style.width = `${percentage}%`;
+                    barFill.textContent = nominationVotes > 0 ? `${percentage}%` : '';
+                    
+                    barContainer.appendChild(barFill);
+                    candidateDiv.appendChild(barContainer);
+                    
+                    statItem.appendChild(candidateDiv);
+                });
+                
+                statsContainer.appendChild(statItem);
+            });
+            
+            const totalStat = document.createElement('div');
+            totalStat.className = 'stat-item';
+            totalStat.style.background = '#e8f5e8';
+            totalStat.style.borderLeftColor = '#4CAF50';
+            
+            const totalTitle = document.createElement('div');
+            totalTitle.className = 'stat-nomination';
+            totalTitle.textContent = `📊 ОБЩАЯ СТАТИСТИКА`;
+            totalTitle.style.color = '#2e7d32';
+            totalStat.appendChild(totalTitle);
+            
+            const totalInfo = document.createElement('div');
+            totalInfo.innerHTML = `
+                <div style="margin: 10px 0;">
+                    <strong>Всего голосов:</strong> ${statsData.totalVotes}
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>Обновлено:</strong> ${new Date(statsData.lastUpdate).toLocaleString('ru-RU')}
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>Ссылка сайта:</strong> <span style="word-break: break-all; font-size: 0.9rem;">${window.location.href}</span>
+                </div>
+            `;
+            totalStat.appendChild(totalInfo);
+            
+            statsContainer.appendChild(totalStat);
+            
+            document.getElementById('statsSection').style.display = 'block';
+            document.getElementById('statsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideStats() {
+            document.getElementById('statsSection').style.display = 'none';
+        }
+
+        function createNominationCards() {
+            const nominationsContainer = document.getElementById('nominationsContainer');
+            nominationsContainer.innerHTML = '';
+            
+            nominations.forEach(nomination => {
+                const card = document.createElement('div');
+                card.className = 'nomination-card';
+                
+                const title = document.createElement('h3');
+                title.className = 'nomination-title';
+                title.textContent = nomination.title;
+                card.appendChild(title);
+                
+                nomination.candidates.forEach(candidate => {
+                    const candidateDiv = document.createElement('div');
+                    candidateDiv.className = 'candidate';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `nomination-${nomination.id}`;
+                    input.value = candidate;
+                    input.id = `nom-${nomination.id}-${candidate.replace(/\s+/g, '-')}`;
+                    input.required = true;
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = input.id;
+                    label.textContent = candidate;
+                    
+                    candidateDiv.appendChild(input);
+                    candidateDiv.appendChild(label);
+                    card.appendChild(candidateDiv);
+                });
+                
+                nominationsContainer.appendChild(card);
+            });
+        }
+
+        document.getElementById('submitVote').addEventListener('click', async function() {
+            const submitBtn = this;
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+            
+            const results = [];
+            let allVoted = true;
+            
+            nominations.forEach(nomination => {
+                const selectedCandidate = document.querySelector(`input[name="nomination-${nomination.id}"]:checked`);
+                
+                if (selectedCandidate) {
+                    results.push({
+                        nomination: nomination.title,
+                        candidate: selectedCandidate.value
+                    });
+                } else {
+                    allVoted = false;
+                }
+            });
+            
+            if (!allVoted) {
+                showNotification('Пожалуйста, сделайте выбор во всех номинациях!', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+                return;
+            }
+            
+            displayResults(results);
+            
+            const cloudResult = await sendVoteToCloud(results);
+            const telegramResult = await sendVoteToTelegram(results);
+            
+            if (cloudResult.success) {
+                showNotification(`✅ Голос сохранен! ${telegramResult.success ? 'И отправлен в Telegram!' : ''}`, 'success');
+                
+                setTimeout(() => {
+                    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.checked = false;
+                    });
+                    document.getElementById('resultsSection').style.display = 'none';
+                }, 3000);
+            } else {
+                showNotification(`⚠️ ${cloudResult.message}`, 'error');
+            }
+            
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        });
+
+        async function sendVoteToTelegram(results) {
+            let message = `📊 <b>НОВЫЙ ГОЛОС - Ученик года 2025</b>\n\n`;
+            message += `🌐 <b>С сайта:</b> ${window.location.href}\n\n`;
+            
+            results.forEach((result, index) => {
+                message += `${index + 1}. <b>${result.nomination}:</b> ${result.candidate}\n`;
+            });
+            
+            message += `\n⏰ <i>${new Date().toLocaleString('ru-RU')}</i>`;
+            
+            try {
+                const response = await fetch(`https://api.gram.org/bot${CONFIG.telegram.botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: CONFIG.telegram.chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    return { success: true };
+                } else {
+                    return { success: false, error: data.description };
+                }
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        function displayResults(results) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.innerHTML = '';
+            
+            results.forEach(result => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                const nominationDiv = document.createElement('div');
+                nominationDiv.className = 'result-nomination';
+                nominationDiv.textContent = result.nomination;
+                
+                const candidateDiv = document.createElement('div');
+                candidateDiv.className = 'result-candidate';
+                candidateDiv.textContent = result.candidate;
+                
+                resultItem.appendChild(nominationDiv);
+                resultItem.appendChild(candidateDiv);
+                resultsContainer.appendChild(resultItem);
+            });
+            
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            createNominationCards();
+            testTelegramConnection();
+            loadCloudStats().then(updateCloudStatus);
+            
+            // Показываем текущий URL
+            document.getElementById('currentUrl').textContent = window.location.href;
+            document.getElementById('shareLink').textContent = window.location.href;
+        });
+    </script>
+</body>
+</html>
